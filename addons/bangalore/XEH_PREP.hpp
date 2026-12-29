@@ -1,1 +1,13 @@
+PREP(canLink);
+PREP(clearObstacles);
+PREP(detonateChain);
+PREP(getChain);
 PREP(getList);
+PREP(getSection);
+PREP(getSectionPlacement);
+PREP(handleArmed);
+PREP(handleExplode);
+PREP(interactEH);
+PREP(linkAction);
+PREP(linkSection);
+PREP(pruneSections);

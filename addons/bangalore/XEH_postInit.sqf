@@ -1,43 +1,48 @@
 #include "script_component.hpp"
 
-// Exit on Server and Headless Client
-if (!hasInterface) exitWith {};
-/*
-[QGVAR(Bangalore_Ammo), "Explode", { 
-    params ["_bomb"];
-    private _array=nearestObjects [_bomb, [], 5];
-    {
-        if (_x isKindOf "Wall_F") then {
-            _x setDamage [1, true, _bomb];
-            deleteVehicle _x;
-        };
-    } forEach _array;
-}] call CBA_fnc_addClassEventHandler;
-*/
+// ACE replaced a placed charge with an armed one
+[QACEGVAR(explosives,place), {
+    params ["_explosive"];
 
-[{ 
-    params ["_unit", "_range", "_bomb", "_fuzeTime", "_triggerItem"];
-    if(typeOf _bomb == QGVAR(Bangalore_Ammo)) then {
-    private _array = nearestObjects [_bomb, [], GVAR(ChargeRange)];
-    {   
-        if (_x isKindOf "Wall_F") then {
-            _x setDamage [1, true, _bomb];
-            deleteVehicle _x;
-        };
-        if(GVAR(DestroyObjects)) then {
-            if (typeOf _x in GETMVAR(GVAR(availAdditionObjects),objNull)) then {
-                _x setDamage [1, true, _bomb];
-                deleteVehicle _x;
-            };
-        };
-    } forEach _array;
-    private _array2 = nearestTerrainObjects [_bomb, ["FENCE", "WALL"], GVAR(ChargeRange)];
-    {
-        _x setDamage [1, true, _bomb];
-        deleteVehicle _x;
-    } forEach _array2;
-        true;
-    } else {
-        true;
-    }
-}] call ace_explosives_fnc_addDetonateHandler;
+    if (local _explosive && {typeOf _explosive == QGVAR(Bangalore_Ammo)} && {isNull attachedTo _explosive}) then {
+        [QGVAR(armed), [_explosive, getPosWorld _explosive]] call CBA_fnc_serverEvent;
+    };
+}] call CBA_fnc_addEventHandler;
+
+[QGVAR(orient), {
+    params ["_charge", "_position", "_dir", "_up"];
+
+    // Models of CfgAmmo are turned around by the engine
+    if (typeOf _charge == QGVAR(Bangalore_Ammo)) then {
+        _dir = _dir vectorMultiply -1;
+    };
+
+    _charge setVectorDirAndUp [_dir, _up];
+
+    if (local _charge) then {
+        _charge setPosWorld _position;
+    };
+}] call CBA_fnc_addEventHandler;
+
+if (isServer) then {
+    [QGVAR(link), LINKFUNC(linkSection)] call CBA_fnc_addEventHandler;
+    [QGVAR(armed), LINKFUNC(handleArmed)] call CBA_fnc_addEventHandler;
+    [QGVAR(exploded), {
+        params ["_id", "_position", "_shotParents"];
+
+        [_position] call FUNC(clearObstacles);
+        [_id, _shotParents] call FUNC(detonateChain);
+    }] call CBA_fnc_addEventHandler;
+};
+
+if (!hasInterface) exitWith {};
+
+// Section could not be attached, return it to the unit
+[QGVAR(linkFailed), {
+    params ["_unit"];
+
+    [_unit, QGVAR(Bangalore_Mag)] call ACEFUNC(common,addToInventory);
+    [LLSTRING(connect_failed)] call ACEFUNC(common,displayTextStructured);
+}] call CBA_fnc_addEventHandler;
+
+["ace_interactMenuOpened", LINKFUNC(interactEH)] call CBA_fnc_addEventHandler;

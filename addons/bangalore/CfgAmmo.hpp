@@ -13,5 +13,9 @@ class CfgAmmo {
         ACEGVAR(explosives,Explosive) = QGVAR(Bangalore_Ammo);
         ACEGVAR(explosives,size) = 1;
         triggerWhenDestroyed = 1;
+
+        class EventHandlers {
+            init = QUOTE((_this select 0) addEventHandler [ARR_2('Explode',{call FUNC(handleExplode)})]);
+        };
     };
 };

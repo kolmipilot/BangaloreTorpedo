@@ -18,3 +18,21 @@
 
 
 #define WIRE_CLASS "Land_MetalWire_F"
+
+// GVAR(sections) - one entry per linked charge: [id, object, position (world), vector dir, vector up, id at front, id at rear]
+// It is owned by the server and broadcast on change. Vector dir points from the front to the rear connector.
+#define SECTION_OBJECT 1
+#define SECTION_POS 2
+#define SECTION_DIR 3
+#define SECTION_UP 4
+#define SECTION_FRONT 5
+#define SECTION_REAR 6
+#define NO_SECTION -1
+
+#define POINT_FRONT "connect_front"
+#define POINT_REAR "connect_rear"
+
+#define SECTION_LENGTH 3
+#define SECTION_CLEARANCE 0.04
+#define MAX_PITCH 45
+#define LINK_TIME 4

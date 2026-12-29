@@ -8,10 +8,16 @@ Sketchfab model used as a reference/resource:
 ## Features
 - Bangalore Torpedo explosive made with ace explosives framework.
 - Scripted ability to destroy walls, placed from eden or map objects.
+- Sections can be connected into one long charge, or into a V formation that clears a wider lane. One trigger detonates all of them.
 - Ability to add additionals objects to be destroyed. Can be configured in addon settings.
 
 ## Usage
 - Bangalore Torpedo is placed in ace arsenal in explosives tab.
+- Place the first charge with ACE. Its **rear connector** is the end closest to you, unless you rotated it with the scroll wheel.
+- **Longer charge:** carry another Bangalore Torpedo and use the ACE interaction on the rear connector, `Attach section`. Repeat on the last section to go further.
+- **V formation:** use the ACE interaction on the front connector of the first charge, `Attach V arm (left)` or `(right)`. Each arm can be extended from its rear connector.
+- Attach a trigger to any one of the connected sections. All of them detonate together.
+- The maximum number of sections and the V angle can be changed in the addon settings.
 
 Notes:
 - Effectiveness is optimized for common fortifications like barbed wire, light barricades, and concrete walls.

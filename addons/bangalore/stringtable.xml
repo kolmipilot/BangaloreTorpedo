@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="Bangalore">
     <Package name="Bangalore">
+        <Key ID="STR_Bangalore_Bangalore_action_extend">
+            <English>Attach section</English>
+            <Polish>Dołącz kolejną sekcję</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_action_v_left">
+            <English>Attach V arm (left)</English>
+            <Polish>Dołącz ramię V (lewe)</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_action_v_right">
+            <English>Attach V arm (right)</English>
+            <Polish>Dołącz ramię V (prawe)</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_connect_failed">
+            <English>Section cannot be attached here</English>
+            <Polish>Nie można tu dołączyć sekcji</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_connecting">
+            <English>Attaching section...</English>
+            <Polish>Dołączanie sekcji...</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_point_front">
+            <English>Front connector</English>
+            <Polish>Przednie złącze</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_point_rear">
+            <English>Rear connector</English>
+            <Polish>Tylne złącze</Polish>
+        </Key>
         <Key ID="STR_Bangalore_Bangalore_setting_addition_objects">
             <English>Additional Objects</English>
         </Key>
@@ -21,6 +49,22 @@
         </Key>
         <Key ID="STR_Bangalore_Bangalore_setting_destroy_objects_disc">
             <English>Whether the Bangalore charge should destroy additionals objects in its blast radius (Configured below).</English>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_setting_max_sections">
+            <English>Maximum Connected Sections</English>
+            <Polish>Maksymalna liczba połączonych sekcji</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_setting_max_sections_disc">
+            <English>How many Bangalore sections can be connected into one charge. 1 disables connecting.</English>
+            <Polish>Ile sekcji Bangalore można połączyć w jeden ładunek. 1 wyłącza łączenie.</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_setting_v_angle">
+            <English>V Formation Angle</English>
+            <Polish>Kąt układu V</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_setting_v_angle_disc">
+            <English>Angle in degrees between the two arms of a V formation. Wider angle clears a wider lane.</English>
+            <Polish>Kąt w stopniach między ramionami układu V. Większy kąt oczyszcza szersze przejście.</Polish>
         </Key>
     </Package>
 </Project>

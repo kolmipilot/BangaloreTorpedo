@@ -29,3 +29,21 @@
     },
     true
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(MaxSections),
+    "SLIDER",
+    [LLSTRING(SETTING_MAX_SECTIONS), LLSTRING(SETTING_MAX_SECTIONS_DISC)],
+    LLSTRING(SETTING_CATEGORY_BANGALORE),
+    [1, 20, 10, 0],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(VAngle),
+    "SLIDER",
+    [LLSTRING(SETTING_V_ANGLE), LLSTRING(SETTING_V_ANGLE_DISC)],
+    LLSTRING(SETTING_CATEGORY_BANGALORE),
+    [20, 120, 60, 0],
+    true
+] call CBA_fnc_addSetting;
