@@ -17,6 +17,12 @@ class CfgVehicles {
                 condition = QUOTE([ARR_3(_player,_target,'connect_rear')] call FUNC(canLink));
                 statement = "";
                 exceptions[] = {"isNotSwimming"};
+                class GVAR(Push) {
+                    displayName = CSTRING(action_push);
+                    condition = QUOTE([ARR_4(_player,_target,'connect_rear',true)] call FUNC(canLink));
+                    statement = QUOTE([ARR_5(_player,_target,'connect_rear',0,true)] call FUNC(linkAction));
+                    exceptions[] = {"isNotSwimming"};
+                };
                 class GVAR(Extend) {
                     displayName = CSTRING(action_extend);
                     condition = "true";
@@ -59,6 +65,12 @@ class CfgVehicles {
                 condition = QUOTE([ARR_3(_player,_target,'connect_rear')] call FUNC(canLink));
                 statement = "";
                 exceptions[] = {"isNotSwimming"};
+                class GVAR(Push) {
+                    displayName = CSTRING(action_push);
+                    condition = QUOTE([ARR_4(_player,_target,'connect_rear',true)] call FUNC(canLink));
+                    statement = QUOTE([ARR_5(_player,_target,'connect_rear',0,true)] call FUNC(linkAction));
+                    exceptions[] = {"isNotSwimming"};
+                };
                 class GVAR(Extend) {
                     displayName = CSTRING(action_extend);
                     condition = "true";

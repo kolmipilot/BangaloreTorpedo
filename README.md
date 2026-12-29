@@ -14,7 +14,9 @@ Sketchfab model used as a reference/resource:
 ## Usage
 - Bangalore Torpedo is placed in ace arsenal in explosives tab.
 - Place the first charge with ACE. Its **rear connector** is the end closest to you, unless you rotated it with the scroll wheel.
-- **Longer charge:** carry another Bangalore Torpedo and use the ACE interaction on the rear connector, `Attach section`. Repeat on the last section to go further.
+- **Longer charge:** carry another Bangalore Torpedo and use the ACE interaction on the rear connector. Repeat on the last section to go further.
+  - `Attach section (push forward)` inserts the section at your end and slides the whole charge forward by its length. You stay where you are.
+  - `Attach section (extend to the rear)` leaves the charge in place and adds the section behind it. This is the only option for the arms of a V.
 - **V formation:** use the ACE interaction on the front connector of the first charge, `Attach V arm (left)` or `(right)`. Each arm can be extended from its rear connector.
 - Attach a trigger to any one of the connected sections. All of them detonate together.
 - The maximum number of sections and the V angle can be changed in the addon settings.

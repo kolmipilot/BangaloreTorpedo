@@ -4,6 +4,8 @@
 
 ### Added
 - Bangalore sections can be connected into one long charge. Use the ACE interaction on the **rear connector** of a placed charge.
+  - `Push forward`: the new section goes in at your end and the whole charge slides forward by one section, so you can feed it under an obstacle from cover. Not available for a V formation.
+  - `Extend to the rear`: the charge stays where it is and the new section is added behind it.
 - **V formation**: a second arm can be attached to the **front connector** (left or right) to clear a wider lane. Both arms can be extended from the rear.
 - One trigger on any section detonates all connected sections. The other sections do not need their own trigger.
 - Sections can also be attached to a charge that is already armed.

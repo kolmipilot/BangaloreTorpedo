@@ -7,6 +7,7 @@
  * 0: Unit <OBJECT>
  * 1: Charge or connector helper <OBJECT>
  * 2: Connector, "connect_front" or "connect_rear" <STRING>
+ * 3: Push the charge forward, not possible for a V formation <BOOL> (default: false)
  *
  * Return Value:
  * Can be attached <BOOL>
@@ -17,7 +18,7 @@
  * Public: No
  */
 
-params ["_unit", "_target", "_point"];
+params ["_unit", "_target", "_point", ["_push", false]];
 
 private _charge = _target getVariable [QGVAR(charge), _target];
 
@@ -41,4 +42,8 @@ private _isFree = _neighbour == NO_SECTION || {
     _index == -1 || {isNull (GVAR(sections) select _index select SECTION_OBJECT)}
 };
 
-_isFree && {count ([_section select 0] call FUNC(getChain)) < GVAR(MaxSections)}
+private _chain = [_section select 0] call FUNC(getChain);
+
+_isFree
+&& {count _chain < GVAR(MaxSections)}
+&& {!_push || {!([_chain] call FUNC(isV))}}

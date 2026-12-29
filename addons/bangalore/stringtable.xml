@@ -2,8 +2,12 @@
 <Project name="Bangalore">
     <Package name="Bangalore">
         <Key ID="STR_Bangalore_Bangalore_action_extend">
-            <English>Attach section</English>
-            <Polish>Dołącz kolejną sekcję</Polish>
+            <English>Attach section (extend to the rear)</English>
+            <Polish>Dołącz sekcję (przedłuż do tyłu)</Polish>
+        </Key>
+        <Key ID="STR_Bangalore_Bangalore_action_push">
+            <English>Attach section (push forward)</English>
+            <Polish>Dołącz sekcję (przepchnij do przodu)</Polish>
         </Key>
         <Key ID="STR_Bangalore_Bangalore_action_v_left">
             <English>Attach V arm (left)</English>

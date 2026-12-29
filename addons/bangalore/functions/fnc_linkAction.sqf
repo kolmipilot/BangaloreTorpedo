@@ -8,6 +8,7 @@
  * 1: Charge or connector helper <OBJECT>
  * 2: Connector, "connect_front" or "connect_rear" <STRING>
  * 3: Side of the new V arm: 1 left, -1 right, 0 straight extension <NUMBER>
+ * 4: Push the charge forward instead of extending it to the rear <BOOL> (default: false)
  *
  * Return Value:
  * None
@@ -18,7 +19,7 @@
  * Public: No
  */
 
-params ["_unit", "_target", "_point", "_side"];
+params ["_unit", "_target", "_point", "_side", ["_push", false]];
 
 // Helpers are deleted when the interaction menu closes, so work on the charge itself
 private _charge = _target getVariable [QGVAR(charge), _target];
@@ -27,11 +28,11 @@ private _charge = _target getVariable [QGVAR(charge), _target];
 
 [
     LINK_TIME,
-    [_unit, _charge, _point, _side],
+    [_unit, _charge, _point, _side, _push],
     {
-        (_this select 0) params ["_unit", "_charge", "_point", "_side"];
+        (_this select 0) params ["_unit", "_charge", "_point", "_side", "_push"];
 
-        if !([_unit, _charge, _point] call FUNC(canLink)) exitWith {};
+        if !([_unit, _charge, _point, _push] call FUNC(canLink)) exitWith {};
 
         [_unit, QGVAR(Bangalore_Mag)] call ACEFUNC(common,adjustMagazineAmmo);
 
@@ -40,14 +41,15 @@ private _charge = _target getVariable [QGVAR(charge), _target];
             _unit, _charge, _point, _side,
             getPosWorld _charge,
             _charge modelToWorldWorld (_charge selectionPosition POINT_FRONT),
-            _charge modelToWorldWorld (_charge selectionPosition POINT_REAR)
+            _charge modelToWorldWorld (_charge selectionPosition POINT_REAR),
+            _push
         ]] call CBA_fnc_serverEvent;
     },
     {},
     LLSTRING(connecting),
     {
-        (_this select 0) params ["_unit", "_charge", "_point"];
-        [_unit, _charge, _point] call FUNC(canLink)
+        (_this select 0) params ["_unit", "_charge", "_point", "", "_push"];
+        [_unit, _charge, _point, _push] call FUNC(canLink)
     },
     ["isNotSwimming"]
 ] call ACEFUNC(common,progressBar);
