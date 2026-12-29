@@ -1,47 +1,40 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Calculates where a section lies when its front connector is at the given position. The section follows the surface.
+ * Calculates where a section lies when it is joined to another one at the given position. The section follows the surface.
  *
  * Arguments:
- * 0: Front connector position ASL <ARRAY>
+ * 0: Joint position ASL <ARRAY>
  * 1: Heading from the front to the rear connector <NUMBER>
+ * 2: Distance from the joint to the center of the section <NUMBER>
  *
  * Return Value:
  * Center position ASL, vector dir and vector up, empty if the surface is too steep <ARRAY>
  *
  * Example:
- * [getPosASL player, 90] call bangalore_bangalore_fnc_getSectionPlacement
+ * [getPosASL player, 90, 1.451] call bangalore_bangalore_fnc_getSectionPlacement
  *
  * Public: No
  */
 
-params ["_front", "_heading"];
+params ["_front", "_heading", "_offset"];
 
-private _rear = _front vectorAdd [SECTION_LENGTH * sin _heading, SECTION_LENGTH * cos _heading, 0];
+private _reach = _offset + CONNECTOR_OFFSET;
 
-// Lie on terrain, roads and floors, but not on top of obstacles or other charges
-private _surfaces = lineIntersectsSurfaces [_rear vectorAdd [0, 0, 2], _rear vectorAdd [0, 0, -4], objNull, objNull, true, 10, "GEOM", "NONE"];
-private _index = _surfaces findIf {
-    private _object = _x select 2;
-    isNull _object || {_object isKindOf "House" && {!(_object isKindOf "Wall_F")}}
-};
-private _surfaceHeight = if (_index == -1) then {
-    getTerrainHeightASL _rear
-} else {
-    _surfaces select _index select 0 select 2
-};
-
-_rear set [2, _surfaceHeight + SECTION_CLEARANCE];
-
-private _dir = _front vectorFromTo _rear;
+// Section is rigid: rest it on the highest bump between the joint and its rear end, so it does not sink into the ground
+private _slope = selectMax ([0.25, 0.5, 0.75, 1] apply {
+    private _distance = _reach * _x;
+    private _surface = [_front vectorAdd [_distance * sin _heading, _distance * cos _heading, 0]] call FUNC(getSurfacePosition);
+    ((_surface select 2) - (_front select 2)) / _distance
+});
+private _dir = vectorNormalized [sin _heading, cos _heading, _slope];
 
 if (abs asin (_dir select 2) > MAX_PITCH) exitWith {[]};
 
 private _side = _dir vectorCrossProduct [0, 0, 1];
 
 [
-    _front vectorAdd (_dir vectorMultiply (SECTION_LENGTH / 2)),
+    _front vectorAdd (_dir vectorMultiply _offset),
     _dir,
     vectorNormalized (_side vectorCrossProduct _dir)
 ]

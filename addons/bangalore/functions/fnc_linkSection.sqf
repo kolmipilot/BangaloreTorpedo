@@ -37,6 +37,23 @@ private _section = [_charge] call FUNC(getSection);
 private _isNew = _section isEqualTo [];
 
 if (_isNew) then {
+    // ACE places charges level, lay the first one on the slope or the first joint would be bent open
+    private _frontSurface = [_front] call FUNC(getSurfacePosition);
+    private _rearSurface = [_rear] call FUNC(getSurfacePosition);
+
+    if (abs asin ((_frontSurface vectorFromTo _rearSurface) select 2) <= MAX_PITCH) then {
+        _front = _frontSurface;
+        _rear = _rearSurface;
+        _position = (_front vectorAdd _rear) vectorMultiply 0.5;
+
+        // Do not sink into a bump below the charge
+        private _lift = selectMax ([0, 0.25, 0.5, 0.75] apply {
+            private _point = vectorLinearConversion [0, 1, _x, _front, _rear];
+            (([_point] call FUNC(getSurfacePosition)) select 2) - (_point select 2)
+        });
+        _position = _position vectorAdd [0, 0, _lift];
+    };
+
     private _dir = _front vectorFromTo _rear;
     private _up = vectorNormalized ((_dir vectorCrossProduct [0, 0, 1]) vectorCrossProduct _dir);
     _section = [GVAR(nextId), _charge, _position, _dir, _up, NO_SECTION, NO_SECTION];
@@ -52,10 +69,11 @@ if (
 ) exitWith _fnc_refuse;
 
 private _dir = _section select SECTION_DIR;
-private _connector = (_section select SECTION_POS) vectorAdd (_dir vectorMultiply (SECTION_LENGTH / 2 * ([-1, 1] select _isRear)));
+private _offset = [V_OFFSET, CONNECTOR_OFFSET] select _isRear;
+private _joint = (_section select SECTION_POS) vectorAdd (_dir vectorMultiply (_offset * ([-1, 1] select _isRear)));
 // Looking from the operator's side (rear) to the front, a positive angle moves the rear of the new arm to the left
 private _heading = (_dir select 0) atan2 (_dir select 1) + _side * GVAR(VAngle);
-private _placement = [_connector, _heading] call FUNC(getSectionPlacement);
+private _placement = [_joint, _heading, _offset] call FUNC(getSectionPlacement);
 
 if (_placement isEqualTo []) exitWith _fnc_refuse;
 _placement params ["_newPos", "_newDir", "_newUp"];

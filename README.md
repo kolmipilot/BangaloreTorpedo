@@ -20,6 +20,7 @@ Sketchfab model used as a reference/resource:
 - The maximum number of sections and the V angle can be changed in the addon settings.
 
 Notes:
+- The blast also sets off mines. In tests every mine up to 9 m from the charge exploded, mines at 15 m did not. Keep your distance.
 - Effectiveness is optimized for common fortifications like barbed wire, light barricades, and concrete walls.
 
 ## Dependencies

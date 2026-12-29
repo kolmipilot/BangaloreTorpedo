@@ -5,6 +5,7 @@ PREP(getChain);
 PREP(getList);
 PREP(getSection);
 PREP(getSectionPlacement);
+PREP(getSurfacePosition);
 PREP(handleArmed);
 PREP(handleExplode);
 PREP(interactEH);

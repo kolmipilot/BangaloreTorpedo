@@ -13,4 +13,11 @@
 ### Changed
 - Obstacles are now destroyed when the charge explodes, not when the trigger is pressed, and also when something other than an ACE trigger sets the charge off. This is handled by the server.
 - `Destroy Additional Objects` is enabled by default and covers barbed wire and ACE concertina wire.
-- Model: origin moved to the center of the charge, geometry aligned with the visual model, connector memory points added.
+- Model: the front end is now a spigot that slides into the rear sleeve of the previous section, so there is no visible gap between connected sections. The arms of a V join in a closed elbow.
+- Model: origin centered between the connectors, geometry aligned with the visual model, connector memory points added, hidden faces removed.
+- Connected sections follow the ground and rest on bumps instead of sinking into them.
+
+### Fixed
+- Ambient occlusion and roughness textures were squeezed to 75% of their width by a faulty conversion.
+- The material had no shader, so the normal and metallic maps were not used. It is now a proper Super shader material.
+- Markings on the pipe were stretched and had visible rectangular edges.

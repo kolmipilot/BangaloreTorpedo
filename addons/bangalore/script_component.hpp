@@ -32,7 +32,10 @@
 #define POINT_FRONT "connect_front"
 #define POINT_REAR "connect_rear"
 
-#define SECTION_LENGTH 3
+// Distances in the model, from its origin. The front spigot slides into the rear sleeve of the previous section
+#define CONNECTOR_OFFSET 1.451
+// Arms of a V cross inside their front spigots
+#define V_OFFSET 1.519
 #define SECTION_CLEARANCE 0.04
 #define MAX_PITCH 45
 #define LINK_TIME 4
